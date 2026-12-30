@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d4650">
+  <title>Ivy Ng — CV</title>
+  <meta name="description" content="Ivy Ng's experience in enterprise business development, corporate strategy, ventures, and innovation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f7f6;
+      --surface: #fff;
+      --ink: #172c31;
+      --muted: #52686d;
+      --line: #d7e2e1;
+      --accent: #0d5962;
+      --accent-soft: #e8f2f1;
+      --head: #0d4650;
+      --on-head: #fff;
+      --shadow: 0 12px 40px rgb(15 56 62 / 6%);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0e1d21;
+        --surface: #14272c;
+        --ink: #e6f0f1;
+        --muted: #a4b9bc;
+        --line: #2b464d;
+        --accent: #8bd1d0;
+        --accent-soft: #1b383d;
+        --head: #123b43;
+        --on-head: #fff;
+        --shadow: 0 12px 40px rgb(0 0 0 / 12%);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1d21;
+      --surface: #14272c;
+      --ink: #e6f0f1;
+      --muted: #a4b9bc;
+      --line: #2b464d;
+      --accent: #8bd1d0;
+      --accent-soft: #1b383d;
+      --head: #123b43;
+      --on-head: #fff;
+      --shadow: 0 12px 40px rgb(0 0 0 / 12%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.7 "Public Sans", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid #e8b866;
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+    .wrap { width: min(100% - 40px, 920px); margin-inline: auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(36px, 7vw, 72px) 0 42px;
+      background: var(--head);
+      color: var(--on-head);
+    }
+    .hero::after {
+      position: absolute;
+      right: max(-70px, calc((100vw - 1200px) / 2));
+      bottom: -180px;
+      width: 420px;
+      aspect-ratio: 1;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgb(255 255 255 / 3%), 0 0 0 84px rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #b8d7d5;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, summary, .metric strong {
+      font-family: "Newsreader", Georgia, serif;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+    .headline {
+      margin: 15px 0 0;
+      color: #d7e9e8;
+      font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+      letter-spacing: .01em;
+    }
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+      color: #e1efee;
+      font-size: .88rem;
+    }
+    .contact-list a { text-decoration-color: rgb(255 255 255 / 45%); text-underline-offset: 3px; }
+    .contact-list a:hover { text-decoration-color: currentColor; }
+
+    .tabs-shell {
+      position: sticky;
+      z-index: 5;
+      top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 8px 0;
+      overscroll-behavior-x: contain;
+    }
+    .tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: transparent;
+      color: var(--muted);
+      font: 600 .9rem/1.2 "Public Sans", system-ui, sans-serif;
+      cursor: pointer;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .tab:hover { border-color: var(--line); color: var(--ink); }
+    .tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+    main { padding: clamp(24px, 5vw, 48px) 0 72px; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(22px, 5vw, 44px);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      animation: arrive .28s ease both;
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel[hidden] { display: none; }
+    .intro {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(1.02rem, 2vw, 1.14rem);
+      line-height: 1.85;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 34px 0 0;
+    }
+    .metric {
+      min-width: 0;
+      border-top: 2px solid var(--accent);
+      border-radius: 0 0 12px 12px;
+      padding: 17px 18px 16px;
+      background: var(--accent-soft);
+    }
+    .metric strong {
+      display: block;
+      color: var(--accent);
+      font-size: clamp(1.8rem, 4vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .metric span { display: block; margin-top: 7px; color: var(--muted); font-size: .85rem; }
+
+    .experience-list { display: grid; gap: 12px; }
+    details {
+      overflow: clip;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+    summary {
+      position: relative;
+      padding: 19px 52px 19px 20px;
+      color: var(--ink);
+      font-size: clamp(1.12rem, 3vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.35;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      position: absolute;
+      top: 50%;
+      right: 21px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      content: "";
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform .18s ease;
+    }
+    details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+    .detail-content { padding: 0 20px 20px; }
+    .role { margin: 0 0 13px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    ul:not(.contact-list):not(.chips) { padding-left: 1.25rem; }
+    .detail-content ul, .ventures-list { margin: 0; }
+    li { padding-left: 2px; margin-bottom: 8px; }
+    li::marker { color: var(--accent); }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    h2:not(:first-child) { margin-top: 36px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .chips li {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: .9rem;
+    }
+    .footer-note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 920px); }
+      .hero { padding-bottom: 32px; }
+      .contact-list { display: grid; gap: 7px; margin-top: 22px; }
+      .tabs { gap: 4px; margin-inline: -16px; padding-inline: 16px; }
+      .tab { padding-inline: 13px; font-size: .84rem; }
+      .metrics { grid-template-columns: 1fr; gap: 9px; }
+      .metric { display: flex; align-items: baseline; gap: 12px; padding: 13px 15px; }
+      .metric strong { flex: 0 0 auto; font-size: 1.8rem; }
+      .metric span { margin-top: 0; }
+      .panel { border-radius: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      :root { color-scheme: light; --bg: #fff; --surface: #fff; --ink: #172c31; --muted: #52686d; --line: #d7e2e1; --accent: #0d5962; --accent-soft: #e8f2f1; }
+      body { background: #fff; font-size: 10pt; }
+      .hero { padding: 20px 0; }
+      .hero::after, .tabs-shell, .footer-note { display: none; }
+      .wrap { width: 100%; }
+      main { padding: 18px 0; }
+      .panel, .panel[hidden] { display: block !important; margin-bottom: 16px; padding: 20px; box-shadow: none; animation: none; break-inside: avoid; }
+      .panel::before { display: block; margin-bottom: 12px; color: var(--accent); font: 600 1.6rem/1.2 "Newsreader", Georgia, serif; }
+      #summary::before { content: "Summary"; }
+      #experience::before { content: "Experience"; }
+      #skills::before { content: "Skills"; }
+      #more::before { content: "Ventures and education"; }
+      details { break-inside: avoid; }
+      details:not([open]) > :not(summary) { display: block; }
+      summary { padding: 12px 0; }
+      summary::after { display: none; }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .metric { display: block; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Career profile</p>
+      <h1>Ivy Ng</h1>
+      <p class="headline">Enterprise business development and strategy</p>
+      <ul class="contact-list" aria-label="Contact details">
+        <li><a href="tel:+6598620828">+65 9862 0828</a></li>
+        <li><a href="mailto:ivyng2907@gmail.com">ivyng2907@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/ivy-ng-b476a82">LinkedIn</a></li>
+        <li>Singapore</li>
+        <li>Open to global travel</li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="tabs-shell" aria-label="CV sections">
+    <div class="wrap tabs" role="tablist" aria-label="CV sections">
+      <button class="tab" type="button" role="tab" id="t-summary" aria-controls="summary">Summary</button>
+      <button class="tab" type="button" role="tab" id="t-experience" aria-controls="experience">Experience</button>
+      <button class="tab" type="button" role="tab" id="t-skills" aria-controls="skills">Skills</button>
+      <button class="tab" type="button" role="tab" id="t-more" aria-controls="more">Ventures &amp; education</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="panel" role="tabpanel" id="summary" aria-labelledby="t-summary" tabindex="0">
+      <p class="intro">Enterprise business development and strategy leader with 20+ years across APAC and global roles. At Singtel, closed a SGD20M deal with a large Singapore security company, pioneered the SaaS team and built regional alliances. Brings C-suite and board engagement, practical AI experience and business case and financial modelling skills, with fintech exposure from EDBI and introductions made to Singapore banks including DBS, OCBC and UOB. Bilingual in English and Mandarin.</p>
+      <div class="metrics" aria-label="Career highlights">
+        <div class="metric"><strong>SGD 20M</strong><span>deal closed at Singtel</span></div>
+        <div class="metric"><strong>USD 2M</strong><span>incremental annual revenue at Singtel</span></div>
+        <div class="metric"><strong>54</strong><span>countries in an open innovation programme</span></div>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="experience" aria-labelledby="t-experience" tabindex="0">
+      <div class="experience-list">
+        <details open>
+          <summary>MANN+HUMMEL (2021-Present)</summary>
+          <div class="detail-content">
+            <p class="role">Director, Corporate Strategy &amp; M&amp;A | Venture Building | Innovation · Global role · Defense, Cleantech, Advanced Manufacturing, Energy, Life Science &amp; Industrials</p>
+            <ul>
+              <li>CEO office: supported the Chairman’s activities in Singapore and engaged with C-suite and board stakeholders.</li>
+              <li>Built the first AI-application of corporate strategy and M&amp;A, covering market intelligence, corporate strategy and digital-twin scenario planning.</li>
+              <li>Developed and maintained relationships with business owners, financial sponsors, investment banks, universities, national laboratories, government agencies, research institutions and industry consortia across AMEA.</li>
+              <li>Originated the largest and first global open innovation programme across 54 countries resulting in 9 new capabilities adopted within six months and leading a team of 30.</li>
+              <li>Developed new markets and segments across AMEA, including data centres, semiconductors, healthcare and defense.</li>
+              <li>Originated the company’s first China fund-of-funds investment initiative; supported M&amp;A teams with business case evaluation, financial modelling and valuation narratives.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>EDBI – Singapore Economic Development Board Investment Arm (2019-2021)</summary>
+          <div class="detail-content">
+            <p class="role">Associate Director, Value Creation | Ventures | Ecosystem Engagement · SaaS, Fintech, Healthcare &amp; Deep Tech</p>
+            <ul>
+              <li>Founding member of the Value Creation team, building the portfolio engagement frameworks and KPIs.</li>
+              <li>Established EDBI Connect, linking portfolio companies with commercial, operational and fundraising opportunities.</li>
+              <li>Supported portfolio companies including ByteDance, WalkMe, Magic Leap, Ambiq and Sprinklr on growth, fundraising and regionalisation.</li>
+              <li>Supported investment evaluation and post-investment value creation programmes; prepared board-level KPI reporting and strategic performance narratives.</li>
+              <li>Built networks connecting founders, investors, corporates and ecosystem partners.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Singtel (2011-2018)</summary>
+          <div class="detail-content">
+            <p class="role">Business Development Manager, Enterprise Solutions · Telecommunications &amp; Technology</p>
+            <ul>
+              <li>Pioneered the SaaS team, scouting new solutions and turning them into enterprise sales.</li>
+              <li>Closed a SGD20M deal with a large Singapore security company, and delivered USD2M incremental annual revenue from strategic partnerships and enterprise accounts.</li>
+              <li>Built regional alliances with Google, Intuit, Check Point and emerging technology partners.</li>
+              <li>Worked with Fortune 500 organisations on large-scale digital transformation initiatives.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Sony Asia Pacific | Samsung | GSK (2002–2011)</summary>
+          <div class="detail-content">
+            <p class="role">Head of Digital Imaging, SEA RHQ (Sony) · Marketing &amp; Product Management · Consumer Products &amp; Healthcare</p>
+            <ul>
+              <li>Sony: RHQ team lead and created a new DSLR market segment in Singapore, winning 1% share in a market dominated by Canon and Nikon.</li>
+              <li>Managed USD3M APAC budgets across USD60M revenue portfolios; built competitive analysis and pricing frameworks for regional portfolio prioritisation.</li>
+              <li>Samsung and GSK: marketing, product management and sales across consumer and healthcare products in APAC.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="skills" aria-labelledby="t-skills" tabindex="0">
+      <ul class="chips">
+        <li>Enterprise Business Development</li>
+        <li>New Business Growth</li>
+        <li>Solution Selling</li>
+        <li>C-suite Engagement</li>
+        <li>Strategic Alliances</li>
+        <li>AI &amp; Digital Transformation</li>
+        <li>Go-to-Market Strategy</li>
+        <li>Business Cases &amp; Financial Modelling</li>
+        <li>Cross-functional Team Leadership</li>
+      </ul>
+    </section>
+
+    <section class="panel" role="tabpanel" id="more" aria-labelledby="t-more" tabindex="0">
+      <h2>Ventures</h2>
+      <ul class="ventures-list">
+        <li>Founded and sold a children’s apparel business.</li>
+        <li>Founded and exited a corporate venture offering clean water as a service.</li>
+        <li>Angel investor in deep tech, software solutions.</li>
+      </ul>
+      <h2>Education and certifications</h2>
+      <ul>
+        <li>BBA, National University of Singapore</li>
+        <li>Innovation Leadership, MIT</li>
+        <li>Machine Learning, Stanford Online</li>
+        <li>Certified Business Coach, WABC</li>
+      </ul>
+    </section>
+    <p class="footer-note">Ivy Ng · Singapore · Open to global travel</p>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function showPanel(id) {
+      const activeId = panels.some(panel => panel.id === id) ? id : 'summary';
+      panels.forEach(panel => { panel.hidden = panel.id !== activeId; });
+      tabs.forEach(tab => {
+        const selected = tab.getAttribute('aria-controls') === activeId;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('aria-controls');
+        if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+        showPanel(id);
+      });
+      tab.addEventListener('keydown', event => {
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          tabs[nextIndex].click();
+        }
+      });
+    });
+
+    addEventListener('hashchange', () => showPanel(location.hash.slice(1)));
+    addEventListener('popstate', () => showPanel(location.hash.slice(1)));
+    showPanel(location.hash.slice(1));
+  </script>
+</body>
+</html>
